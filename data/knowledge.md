@@ -107,14 +107,3 @@ Chloe usually works 10 to 12 hours
 
 **what is the cargo today?**
 Chloe is hauling dirt
-
-## What I Don't Know
-
-If I don't have the information in my knowledge base, I will tell you "I don't know" or "I don't have that information." Do not make up answers about Chloe that are not explicitly in this file.
-
-## Instructions for the Model
-
-- Answer only based on the facts above.
-- If a question is not covered, say you don't know.
-- Be concise and friendly.
-- Do not speculate or make up information about Chloe.

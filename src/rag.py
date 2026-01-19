@@ -9,6 +9,7 @@ import numpy as np
 import ollama
 
 
+
 class RAGEngine:
     def __init__(self, model: str, embed_model: str, top_k: int = 4, max_context_chars: int = 2800):
         self.model = model
@@ -18,12 +19,8 @@ class RAGEngine:
 
         self._index: faiss.Index | None = None
         self._chunks: List[Dict[str, Any]] = []
-        self._system_prompt = (
-            "You are a concise Twitch bot answering questions about Chloe. "
-            "IMPORTANT: Only answer based on the provided context. "
-            "If the context does not contain information to answer the question, respond with exactly: 'I don't know.' "
-            "Do not make up information or speculate. Be friendly and concise."
-        )
+        self._system_prompt = self._read_system_prompt()
+
 
     def ingest(self, corpus_path: Path) -> None:
         if not corpus_path.exists():
@@ -33,6 +30,10 @@ class RAGEngine:
         for chunk in self._split_chunks(text):
             vec = self._embed(chunk)
             self._add_vector(vec, {"text": chunk, "source": str(corpus_path)})
+
+    def _read_system_prompt(self):
+        with open(Path('data/system_prompt.md')) as fh:
+            return fh.read()
 
     def _split_chunks(self, text: str) -> List[str]:
         raw_blocks = [b.strip() for b in text.split("\n\n") if b.strip()]
